@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./style.css" type="text/css" media="all" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  <title>Pong AI Model</title>
+</head>
+
+<body>
+  <canvas id="canvas"></canvas>
+  
+  <div id="config"></div>
+  <div id="experienceWrap">
+  <table id="experience">
+    <thead>
+      <tr>
+        <th>ballX</th>
+        <th>Target</th>
+        <th>Guess</th>
+        <th>hit</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  
+  <script src="./logic/main.js" type="module"></script>
+  <script src="./classes/class.js" type="module"></script>
+  <script src="./model/model.js" type="module"></script>
+  <script src="./config/config.js" type="module"></script>
+
+</body>
+</html>

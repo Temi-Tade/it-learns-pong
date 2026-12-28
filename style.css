@@ -1,0 +1,91 @@
+*{
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: "Mulish", sans-serif;
+}
+
+html {
+    font-family: "Mulish", sans-serif;
+}
+
+button{
+    font-size: 2rem;
+    padding: 1rem;
+}
+
+canvas{
+    display: block;
+    margin: auto;
+}
+
+.actions{
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-around;
+}
+
+.actions div::first-child{
+    border: 1px solid ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions p{
+    text-align: center;
+}
+
+.actions span{
+    font-size: 1.5rem;
+}
+
+#config p {
+    padding: .5rem;
+    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#config p span {
+    padding: .5rem 0;
+}
+
+#experienceWrap {
+    max-height: 15rem;
+    overflow-y: auto;
+    position: relative;
+}
+
+table {
+    margin-top: .5rem;
+    width: 100%;
+    border-collapse: collapse;
+    height: 100%;
+}
+
+tr {
+    margin: .125rem auto;
+    width: 100%;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    padding: .25rem;
+    background: #CCC;
+}
+
+td {
+    text-align: center;
+    padding: .25rem 0;
+}
+
+tbody tr:last-child:before {
+    width: 2px;
+    height: 2px;
+    padding: .5rem;
+    content: "";
+    background: red;
+}
