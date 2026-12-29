@@ -4,6 +4,23 @@ A single neuron learns to play Pong from scratch. No libraries, no datasets, no 
 
 The ball drops from a random X at the top of the canvas. The model predicts where the paddle should be, gets it wrong, adjusts its weights, and tries again. One ball at a time.
 
+At the end of the day, AI is just numbers.
+
+## Three ways to start
+
+- **Dumb**: Starts at zero weights. Knows nothing.
+- **Random**: Starts with random weights. Good luck.
+- **Teach**: You play first. Double-click to hand over control.
+
+Same model, same learning rule. Only the starting weights change.
+
+In one run each:
+- **Dumb**: perfect after ~131 attempts
+- **Random**: perfect after ~71 attempts. It started with a Ball X weight of 0.51, already halfway to 1.
+- **Teach**: after 10 human hits, it needed ~120 attempts of its own. And because my hits were perfect on the right and sloppy on the left, it learned the right side first. Dataset bias, live.
+
+Initialization matters. So does who taught it.
+
 ## How it works
 
 This is online regression: predict a number, learn from one example at a time as it arrives.
@@ -17,7 +34,9 @@ Output:
 - Predicted paddle X position
 
 Target (where the paddle should be):
+```
 target = ballX - 50  // center the ball on a 100px paddle
+```
 
 Learning loop:
 ```javascript
