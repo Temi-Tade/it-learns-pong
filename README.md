@@ -20,9 +20,11 @@ Target (where the paddle should be):
 target = ballX - 50  // center the ball on a 100px paddle
 
 Learning loop:
-guess = ballX*w1 + ballY*w2 + hit*w3 + bias
+```javascript
+guess = ballX * w1 + ballY * w2 + hit * w3 + bias
 error = target - guess
 weights += learningRate * error * input
+```
 
 Guess is logged before learning, so the table shows the guess that actually played.
 

@@ -1,7 +1,20 @@
-// model.js
+import { gameConfig } from "../config/config.js";
+
 const MAX_PADDLE_X = 200; // canvas.width - pw
 
-let weights = { ballX: 0, ballY: 0, hit: 0, bias: 0 };
+const generateRandomParameter = () => +((Math.random() * 2) - 1).toFixed(2);
+
+let weights;
+
+function propagateParams() {
+  weights = { 
+    ballX: gameConfig.mode === "random" ? generateRandomParameter() : 0,
+    ballY: gameConfig.mode === "random" ? generateRandomParameter() : 0,
+    hit: gameConfig.mode === "random" ? generateRandomParameter() : 0,
+    bias: gameConfig.mode === "random" ? generateRandomParameter() : 0
+  };
+}
+
 const learningRate = 0.1;
 
 function predict(ballX, ballY, hit) {
@@ -23,4 +36,4 @@ function learn(ballX, ballY, hit, actualPaddleX) {
   weights.bias += error * learningRate;
 }
 
-export { predict, learn, weights };
+export { predict, learn, weights, propagateParams };

@@ -1,5 +1,40 @@
 import { weights } from '../model/model.js';
 
+const gameConfig = {
+	mode: undefined
+};
+
+function createModal(content) {
+	modalbg.style.display = "grid";
+	modal.innerHTML = content;
+}
+
+createModal(`
+	<div id="configWrap">
+	<h3>Select a Learning Mode</h3>
+	<div>
+		<div class="modeWrap">
+		<button id="dumbBtn">Dumb</button>
+		<small>Zero weights. Knows nothing.</small>
+		</div>
+		
+		<div class="modeWrap">
+		<button id="teachBtn">Teach</button>
+		<small>You play first. Double-tap screen to hand over control.</small>
+		</div>
+		
+		<div class="modeWrap">
+		<button id="randomBtn">Random</button>
+		<small>Starts with random weights.</small>
+		</div>
+	</div>
+	</div>
+`);
+
+function selectGameConfig(config) {
+	gameConfig.mode = config;
+}
+
 function updateConfig(hit, attempt, streak) {
 	config.innerHTML = `
 	<p>
@@ -15,4 +50,4 @@ function updateConfig(hit, attempt, streak) {
 	`;
 }
 
-export { updateConfig }
+export { gameConfig, selectGameConfig, updateConfig };

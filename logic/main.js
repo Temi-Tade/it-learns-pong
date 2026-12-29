@@ -1,6 +1,6 @@
 import { Element } from '../classes/class.js';
-import { predict, learn, weights } from '../model/model.js';
-import { updateConfig } from '../config/config.js';
+import { predict, learn, weights, propagateParams } from '../model/model.js';
+import { gameConfig, selectGameConfig, updateConfig } from '../config/config.js';
 
 // hit streak
 let streak = 0;
@@ -99,29 +99,66 @@ function frame() {
     learn(ball.x, ball.y, +isHit, target);
     updateConfig(hit, hit + miss, maxStreak);
   }
-
-  if (bdy > 0) paddle.x = predict(ball.x, ball.y, +isHit);
-  paddle.x = Math.max(0, Math.min(canvas.width - pw, paddle.x));
+  
+  if (gameConfig.mode !== "teach") {
+      if (bdy > 0) paddle.x = predict(ball.x, ball.y, +isHit);
+      paddle.x = Math.max(0, Math.min(canvas.width - pw, paddle.x));
+  }
 
   ball.renderArc(ctx, br);
   paddle.renderRect(ctx, pw, ph);
   setTimeout(frame, 1000 / FPS);
 }
 
-setTimeout(frame, 1000/FPS);
+function start() {
+	propagateParams();
 
-// manual 
-/*window.ontouchmove = function(e) {
-    paddle.x = (e.touches[0].clientX / window.innerWidth) * canvas.width - pw/2;
-    
-    if (paddle.x <= 0) {
-        paddle.x = 0;
-    }
-    if (paddle.x >= (canvas.width - pw)) {
-        paddle.x = canvas.width - pw;
-    }
-}*/
+	const startingWeights = {...weights};
+	experienceWrap.style.display = "block";
+	mode.innerHTML = `Learning Mode: ${gameConfig.mode} (Starting params: ballX: ${startingWeights.ballX}, ballY: ${startingWeights.ballY}, hit: ${startingWeights.hit}), bias: ${startingWeights.bias}`;
+	
+	setTimeout(frame, 1000/FPS);
+}
 
-export { isHit }
+function teachMode() {
+    if (gameConfig.mode !== "teach") return;
+    start();
+    window.ontouchmove = function(e) {
+        paddle.x = (e.touches[0].clientX / window.innerWidth) * canvas.width - pw/2;
+        
+        if (paddle.x <= 0) {
+            paddle.x = 0;
+        }
+        if (paddle.x >= (canvas.width - pw)) {
+            paddle.x = canvas.width - pw;
+        }
+    }
+}
+
+dumbBtn.onclick = function() {
+	selectGameConfig("dumb");
+	modalbg.style.display = "none";
+	start();
+}
+
+teachBtn.onclick = function() {
+	selectGameConfig("teach");
+	teachMode();
+	modalbg.style.display = "none";
+}
+
+randomBtn.onclick = function() {
+	selectGameConfig("random");
+	modalbg.style.display = "none";
+	start();
+}
+
+window.ondblclick = function() {
+	gameConfig.mode = "dumb";
+	window.ontouchmove = () => false;
+	alert("Model is now in control");
+}
+
+export { isHit };
 
 // options: manual, train, start dumb
