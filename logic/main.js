@@ -161,4 +161,4 @@ window.ondblclick = function() {
 
 export { isHit };
 
-// options: manual, train, start dumb
+// timing, pause, compare starting weights with current weights

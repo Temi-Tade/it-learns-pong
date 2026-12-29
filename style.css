@@ -12,10 +12,11 @@
 
 html {
     font-family: "Mulish", sans-serif;
+    font-size: .85rem;
 }
 
 button{
-    font-size: 1rem;
+    font-size: .85remrem;
     padding: .5rem;
     border: 0;
 }
@@ -64,7 +65,7 @@ tr {
 
 thead th {
     position: sticky;
-    top: 2.125rem;
+    top: 2.5rem;
     padding: .25rem;
     background: #CCC;
 }
